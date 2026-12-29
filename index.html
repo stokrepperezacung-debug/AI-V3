@@ -1,65 +1,184 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10101b"><title>AI ULTIMATE</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10101b">
+<title>AI ULTIMATE</title>
 <style>
 :root{color-scheme:dark;--bg:#10101b;--panel:#191a29;--line:#303147;--text:#f5f5fb;--muted:#a6a7bb;--purple:#9275ff;--cyan:#55d9e8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;height:100dvh;display:flex;flex-direction:column}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;height:100dvh;display:flex;flex-direction:column}
 header{height:62px;flex:none;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;padding:0 17px;background:#121220}
 .logo{width:35px;height:35px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:grid;place-items:center;color:#10101b;font-weight:900;font-size:20px}
-.brand{font-weight:750;letter-spacing:.6px}.sub{font-size:11px;color:var(--muted)}.online{margin-left:auto;font-size:11px;color:#75dfac;border:1px solid #315b4b;border-radius:30px;padding:4px 9px}
+.brand{font-weight:750;letter-spacing:.6px}.sub{font-size:11px;color:var(--muted)}
+.online{margin-left:auto;font-size:11px;color:#75dfac;border:1px solid #315b4b;border-radius:30px;padding:4px 9px}
 main{width:min(850px,100%);margin:0 auto;flex:1;min-height:0;display:flex;flex-direction:column;padding:0 16px}
 #messages{flex:1;overflow:auto;padding:26px 0 18px;display:flex;flex-direction:column;gap:17px;scroll-behavior:smooth}
-.welcome{text-align:center;margin:auto 0;color:var(--muted);padding:25px 10px}.orb{width:64px;height:64px;border-radius:22px;background:linear-gradient(135deg,#9275ff,#55d9e8);display:grid;place-items:center;color:#111;font-size:29px;margin:0 auto 16px;box-shadow:0 0 55px #9275ff35}.welcome h1{font-size:clamp(25px,5vw,34px);color:var(--text);margin:0 0 7px}.welcome p{margin:0}
-.message{display:flex;gap:10px;align-items:flex-start;max-width:100%}.message.user{justify-content:flex-end}.bubble{max-width:min(82%,680px);padding:12px 15px;border-radius:17px;background:var(--panel);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}.user .bubble{background:#30294e;border-color:#51447e}.who{width:29px;height:29px;flex:none;border-radius:10px;display:grid;place-items:center;background:#25263a;color:#c6b9ff;font-size:13px}.message.user .who{order:2;background:#46366f;color:white}.bubble img{display:block;max-width:min(260px,100%);max-height:280px;border-radius:11px;margin-top:8px}
+.welcome{text-align:center;margin:auto 0;color:var(--muted);padding:25px 10px}
+.orb{width:64px;height:64px;border-radius:22px;background:linear-gradient(135deg,#9275ff,#55d9e8);display:grid;place-items:center;color:#111;font-size:29px;margin:0 auto 16px;box-shadow:0 0 55px #9275ff35}
+.welcome h1{font-size:clamp(25px,5vw,34px);color:var(--text);margin:0 0 7px}.welcome p{margin:0}
+.message{display:flex;gap:10px;align-items:flex-start;max-width:100%}.message.user{justify-content:flex-end}
+.bubble{max-width:min(82%,680px);padding:12px 15px;border-radius:17px;background:var(--panel);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+.user .bubble{background:#30294e;border-color:#51447e}
+.who{width:29px;height:29px;flex:none;border-radius:10px;display:grid;place-items:center;background:#25263a;color:#c6b9ff;font-size:13px}
+.message.user .who{order:2;background:#46366f;color:white}
+.bubble img{display:block;max-width:min(260px,100%);max-height:280px;border-radius:11px;margin-top:8px}
 .composer-wrap{padding:12px 0 max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 15%)}
 .composer{border:1px solid #41425c;background:#1a1b2b;border-radius:20px;padding:10px 11px;box-shadow:0 10px 35px #0003}
 textarea{display:block;width:100%;resize:none;max-height:150px;min-height:42px;background:transparent;border:0;outline:0;color:var(--text);font:inherit;padding:8px 7px}
-.actions{display:flex;align-items:center;gap:8px}.iconbtn{border:1px solid var(--line);background:#25263a;color:#ddd;border-radius:12px;width:39px;height:38px;font-size:18px}.hint{font-size:11px;color:var(--muted);margin-left:4px}.send{margin-left:auto;border:0;background:linear-gradient(110deg,var(--purple),#6d9dff);color:#10101b;font-weight:800;border-radius:12px;padding:10px 17px}
-#preview{display:none;margin:5px 6px 10px;position:relative;width:max-content}#preview img{width:80px;height:80px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}#remove{position:absolute;right:-7px;top:-7px;border:0;border-radius:50%;background:#ed6b78;color:#fff;width:23px;height:23px}
+.actions{display:flex;align-items:center;gap:8px}
+.iconbtn{border:1px solid var(--line);background:#25263a;color:#ddd;border-radius:12px;width:39px;height:38px;font-size:18px}
+.hint{font-size:11px;color:var(--muted);margin-left:4px}
+.send{margin-left:auto;border:0;background:linear-gradient(110deg,var(--purple),#6d9dff);color:#10101b;font-weight:800;border-radius:12px;padding:10px 17px}
+.send:disabled{opacity:.55}
+#preview{display:none;margin:5px 6px 10px;position:relative;width:max-content}
+#preview img{width:80px;height:80px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+#remove{position:absolute;right:-7px;top:-7px;border:0;border-radius:50%;background:#ed6b78;color:#fff;width:23px;height:23px}
 .disclaimer{text-align:center;font-size:10px;color:#777991;margin-top:8px}
 @media(min-width:700px){main{padding:0 25px}#messages{padding-top:35px}.composer-wrap{padding-bottom:20px}}
-</style></head>
+</style>
+</head>
 <body>
-<header><div class="logo">✦</div><div><div class="brand">AI ULTIMATE</div><div class="sub">Personal AI workspace</div></div><div class="online">● Antarmuka siap</div></header>
+<header>
+ <div class="logo">✦</div>
+ <div><div class="brand">AI ULTIMATE</div><div class="sub">Personal AI workspace</div></div>
+ <div class="online" id="status">● Siap</div>
+</header>
 <main>
-<div id="messages">
- <div class="welcome" id="welcome"><div class="orb">✦</div><h1>Ada yang bisa kubantu?</h1><p>Mulai percakapan, kirim foto, atau ceritakan ide yang ingin kamu buat.</p></div>
-</div>
-<div class="composer-wrap">
- <form class="composer" id="form">
-  <div id="preview"><img id="previewImg" alt="Pratinjau foto"><button type="button" id="remove" aria-label="Hapus foto">×</button></div>
-  <textarea id="prompt" rows="1" placeholder="Kirim pesan ke AI ULTIMATE..." autocomplete="off"></textarea>
-  <div class="actions"><label class="iconbtn" for="photo" style="display:grid;place-items:center;cursor:pointer" title="Pilih foto">＋</label><input id="photo" type="file" accept="image/*" hidden><span class="hint">Foto atau pesan</span><button class="send" type="submit">Kirim ↑</button></div>
- </form>
- <div class="disclaimer">Versi antarmuka. Koneksi ke model AI memerlukan backend/server.</div>
-</div>
+ <div id="messages">
+  <div class="welcome" id="welcome"><div class="orb">✦</div><h1>Ada yang bisa kubantu?</h1><p>Mulai percakapan atau ceritakan ide yang ingin kamu buat.</p></div>
+ </div>
+ <div class="composer-wrap">
+  <form class="composer" id="form">
+   <div id="preview"><img id="previewImg" alt="Pratinjau foto"><button type="button" id="remove" aria-label="Hapus foto">×</button></div>
+   <textarea id="prompt" rows="1" placeholder="Kirim pesan ke AI ULTIMATE..." autocomplete="off"></textarea>
+   <div class="actions">
+    <label class="iconbtn" for="photo" style="display:grid;place-items:center;cursor:pointer" title="Pilih foto">＋</label>
+    <input id="photo" type="file" accept="image/*" hidden>
+    <span class="hint">Foto atau pesan</span>
+    <button class="send" id="send" type="submit">Kirim ↑</button>
+   </div>
+  </form>
+  <div class="disclaimer">Terhubung melalui Cloudflare Worker dan Groq. Jangan kirim data rahasia.</div>
+ </div>
 </main>
 <script>
-const $=s=>document.querySelector(s), messages=$('#messages');
-let selected=null;
-function addMessage(text,role,imageData){
- $('#welcome')?.remove();
- const row=document.createElement('div');row.className='message '+role;
- const who=document.createElement('div');who.className='who';who.textContent=role==='user'?'K':'✦';
- const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text|| (imageData?'Foto terlampir':'');
- if(imageData){const img=document.createElement('img');img.src=imageData;img.alt='Foto yang dipilih';bubble.appendChild(img)}
- row.append(who,bubble);messages.append(row);messages.scrollTop=messages.scrollHeight;
+/*
+  GANTI URL DI BAWAH jika alamat Worker kamu berbeda.
+  Jangan masukkan API key Groq ke file HTML.
+*/
+const API_URL = "https://ai-ultimate-v3.stokrepperezacung.workers.dev";
+const $ = s => document.querySelector(s);
+const messages = $("#messages");
+let selected = null;
+let history = [];
+
+function addMessage(text, role, imageData) {
+  $("#welcome")?.remove();
+  const row = document.createElement("div");
+  row.className = "message " + role;
+  const who = document.createElement("div");
+  who.className = "who";
+  who.textContent = role === "user" ? "K" : "✦";
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.textContent = text || (imageData ? "Foto terlampir" : "");
+  if (imageData) {
+    const img = document.createElement("img");
+    img.src = imageData;
+    img.alt = "Foto yang dipilih";
+    bubble.appendChild(img);
+  }
+  row.append(who, bubble);
+  messages.append(row);
+  messages.scrollTop = messages.scrollHeight;
+  return bubble;
 }
-$('#photo').addEventListener('change',e=>{
- const f=e.target.files?.[0];if(!f)return;
- if(!f.type.startsWith('image/')){alert('Pilih file gambar.');e.target.value='';return}
- if(f.size>10*1024*1024){alert('Ukuran foto maksimal 10 MB.');e.target.value='';return}
- const r=new FileReader();r.onload=()=>{selected={name:f.name,data:r.result};$('#previewImg').src=r.result;$('#preview').style.display='block'};r.readAsDataURL(f);
+
+$("#photo").addEventListener("change", e => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  if (!f.type.startsWith("image/")) {
+    alert("Pilih file gambar.");
+    e.target.value = "";
+    return;
+  }
+  if (f.size > 5 * 1024 * 1024) {
+    alert("Ukuran foto maksimal 5 MB.");
+    e.target.value = "";
+    return;
+  }
+  const r = new FileReader();
+  r.onload = () => {
+    selected = {name:f.name, data:r.result};
+    $("#previewImg").src = r.result;
+    $("#preview").style.display = "block";
+  };
+  r.readAsDataURL(f);
 });
-$('#remove').onclick=()=>{selected=null;$('#photo').value='';$('#preview').style.display='none'};
-$('#form').addEventListener('submit',e=>{
- e.preventDefault();const text=$('#prompt').value.trim();if(!text&&!selected)return;
- addMessage(text,'user',selected?.data);const hadPhoto=!!selected;
- $('#prompt').value='';$('#prompt').style.height='auto';selected=null;$('#photo').value='';$('#preview').style.display='none';
- addMessage(hadPhoto?'Foto sudah dipilih dan ditampilkan di chat. Analisis AI belum aktif karena backend vision belum dihubungkan.':'Pesan tampil di chat lokal. AI belum tersambung ke server, jadi belum bisa menghasilkan jawaban sungguhan.','assistant');
+
+$("#remove").onclick = () => {
+  selected = null;
+  $("#photo").value = "";
+  $("#preview").style.display = "none";
+};
+
+$("#form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const text = $("#prompt").value.trim();
+  if (!text && !selected) return;
+
+  const photoData = selected?.data || null;
+  addMessage(text, "user", photoData);
+  if (text) history.push({role:"user", content:text});
+
+  $("#prompt").value = "";
+  $("#prompt").style.height = "auto";
+  selected = null;
+  $("#photo").value = "";
+  $("#preview").style.display = "none";
+
+  const waiting = addMessage("Sedang berpikir…", "assistant");
+  $("#send").disabled = true;
+  $("#status").textContent = "● Menghubungkan…";
+
+  try {
+    const response = await fetch(API_URL, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        messages: history.slice(-20),
+        image: photoData
+      })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || ("HTTP " + response.status));
+    if (!data.reply) throw new Error("Server tidak mengirim jawaban.");
+    waiting.textContent = data.reply;
+    history.push({role:"assistant", content:data.reply});
+    $("#status").textContent = "● Terhubung";
+  } catch (err) {
+    waiting.textContent = "Gagal menghubungi AI: " + err.message +
+      "\n\nPeriksa apakah Worker sudah diperbarui dan Secret GROQ_API_KEY sudah terpasang.";
+    $("#status").textContent = "● Ada masalah";
+  } finally {
+    $("#send").disabled = false;
+    messages.scrollTop = messages.scrollHeight;
+    $("#prompt").focus();
+  }
 });
-$('#prompt').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,150)+'px'});
-$('#prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#form').requestSubmit()}});
-</script></body></html>
+
+$("#prompt").addEventListener("input", e => {
+  e.target.style.height = "auto";
+  e.target.style.height = Math.min(e.target.scrollHeight,150) + "px";
+});
+$("#prompt").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    $("#form").requestSubmit();
+  }
+});
+</script>
+</body>
+</html>
